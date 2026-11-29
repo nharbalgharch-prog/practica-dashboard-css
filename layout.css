@@ -1,0 +1,95 @@
+/* Estilos base*/
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/*1.CSS Grid estructura*/
+.app-layout {
+    display: grid;
+    min-height: 100vh;
+    grid-template-columns: 240px 1fr;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas: 
+    "header header"
+    "sidebar main"
+    "footer footer";
+}
+
+.topbar {
+    grid-area: header;
+}
+
+.siderbar {
+    grid-area: sidebar;
+}
+
+.main-content {
+    grid-area: main;
+}
+
+.footer {
+    grid-area: footer;
+}
+
+/* 2. Flexbox barra superior*/
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+}
+
+/* 3. Graella de Targetes amb CSS Grid*/
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: 20px;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-header,
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+}
+
+/* 4. Media Queries */
+@media (max-width: 900px) {
+    .projects-grid {
+        grid-template-columns: repeat(2,1fr);
+    }
+    .app-layout {
+        grid-template-columns: 180px 1fr;
+    }
+}
+
+/*Punt de ruptura Mobil*/
+@media (max-widt: 600px) {
+    .app-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto 1fr auto;
+        grid-template-areas:
+        "header"
+        "siderbar"
+        "main"
+        "footer";
+    }
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+    .topbar {
+        flex-direction: column;
+        gap: 10px;
+    }
+}
